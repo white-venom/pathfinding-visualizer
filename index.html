@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pathfinding Visualizer</title>
+  <meta name="description" content="Watch BFS, Dijkstra and A* search a grid. Draw walls, drag the endpoints, run." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="bar">
+    <h1>Pathfinding</h1>
+    <div class="ctrls">
+      <select id="algo" title="algorithm">
+        <option value="astar">A*</option>
+        <option value="dijkstra">Dijkstra</option>
+        <option value="bfs">BFS</option>
+        <option value="greedy">Greedy best-first</option>
+      </select>
+      <select id="speed" title="speed">
+        <option value="fast">Fast</option>
+        <option value="mid" selected>Medium</option>
+        <option value="slow">Slow</option>
+      </select>
+      <button id="run" class="primary">Visualize</button>
+      <button id="maze">Random maze</button>
+      <button id="clearPath">Clear path</button>
+      <button id="clearWalls">Clear walls</button>
+    </div>
+  </header>
+
+  <p class="hint">Drag on the grid to draw walls. Drag the <b class="s">green</b> or <b class="e">red</b> node to move it. Then hit Visualize.</p>
+  <div class="stats" id="stats"></div>
+  <div id="grid" class="grid"></div>
+
+  <footer class="foot">
+    Same grid, four algorithms — watch how many cells each one has to look at before it finds the goal.
+    A* and Greedy use Manhattan distance; BFS/Dijkstra explore blindly. Plain JS.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
